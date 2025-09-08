@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Lớp Tôi</title>
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(270deg, #ff6ec4, #7873f5, #4ade80);
+      background-size: 600% 600%;
+      animation: gradientBG 12s ease infinite;
+      font-family: Arial, sans-serif;
+    }
+
+    @keyframes gradientBG {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    button {
+      padding: 20px 40px;
+      font-size: 20px;
+      border: none;
+      border-radius: 50px;
+      background: rgba(255,255,255,0.2);
+      color: white;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      background: rgba(255,255,255,0.4);
+    }
+  </style>
+</head>
+<body>
+  <button id="playBtn">▶ Play Music</button>
+
+  <!-- Nhạc -->
+  <audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mp3">
+    Trình duyệt của bạn không hỗ trợ audio.
+  </audio>
+
+  <script>
+    const playBtn = document.getElementById("playBtn");
+    const bgMusic = document.getElementById("bgMusic");
+
+    let isPlaying = false;
+
+    playBtn.addEventListener("click", () => {
+      if (!isPlaying) {
+        bgMusic.play();
+        playBtn.textContent = "⏸ Stop Music";
+        isPlaying = true;
+      } else {
+        bgMusic.pause();
+        bgMusic.currentTime = 0;
+        playBtn.textContent = "▶ Play Music";
+        isPlaying = false;
+      }
+    });
+
+    // Khi đóng tab thì dừng nhạc
+    window.addEventListener("beforeunload", () => {
+      bgMusic.pause();
+      bgMusic.currentTime = 0;
+    });
+  </script>
+</body>
+</html>
